@@ -1,0 +1,29 @@
+{
+  "name": "Roman Kovbasyuk",
+  "position": "Head of Design",
+  "photo_url": "",
+  "signature_url": "",
+  "linkedin_url": "https://www.linkedin.com/in/romankovbasyuk/",
+  "contact_block": "+41 44 911 50 00\nChurerstrasse 92i, CH - 8808 Pfäffikon\nSwitzerland🇨🇭",
+  "links": [
+    {
+      "label": "capptoo.com",
+      "url": "https://capptoo.com"
+    },
+    {
+      "label": "screver.com",
+      "url": "https://screver.com"
+    },
+    {
+      "label": "Product Launch IQ",
+      "url": ""
+    },
+    {
+      "label": "Conference IQ",
+      "url": "#"
+    }
+  ],
+  "motto": "Screver AI Informs Decisions.\nCapptoo Drives Actions.",
+  "id": "4e50c065-041c-4461-a68f-10144d6a2948",
+  "updatedAt": "2026-02-18T13:40:57.018Z"
+}
