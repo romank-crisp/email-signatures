@@ -28,16 +28,24 @@ const DEFAULT_EMPLOYEE: Employee = {
 interface DashboardProps {
   initialEmployees?: Employee[];
   initialSelectedId?: string;
+  isNew?: boolean;
 }
 
-export default function Dashboard({ initialEmployees, initialSelectedId }: DashboardProps) {
+export default function Dashboard({ initialEmployees, initialSelectedId, isNew }: DashboardProps) {
   const [employees, setEmployees] = useState<Employee[]>(initialEmployees || []);
 
-  // Initialize selection: explicit ID -> first in list -> undefined
-  const defaultSelectedId = initialSelectedId || (initialEmployees && initialEmployees.length > 0 ? initialEmployees[0].id : undefined);
-  const defaultEmployee = initialSelectedId && initialEmployees
-    ? (initialEmployees.find(e => e.id === initialSelectedId) || DEFAULT_EMPLOYEE)
-    : (initialEmployees && initialEmployees.length > 0 ? initialEmployees[0] : DEFAULT_EMPLOYEE);
+  // Initialize selection: 
+  // If isNew -> undefined
+  // Else if explicit ID -> that ID
+  // Else if initialEmployees exist -> first ID
+  // Else -> undefined
+  const defaultSelectedId = isNew ? undefined : (initialSelectedId || (initialEmployees && initialEmployees.length > 0 ? initialEmployees[0].id : undefined));
+
+  const defaultEmployee = isNew
+    ? { ...DEFAULT_EMPLOYEE, name: 'New Employee' }
+    : (initialSelectedId && initialEmployees
+      ? (initialEmployees.find(e => e.id === initialSelectedId) || DEFAULT_EMPLOYEE)
+      : (initialEmployees && initialEmployees.length > 0 ? initialEmployees[0] : DEFAULT_EMPLOYEE));
 
   const [selectedId, setSelectedId] = useState<string | undefined>(defaultSelectedId);
   const [currentEmployee, setCurrentEmployee] = useState<Employee>(defaultEmployee);
@@ -59,8 +67,8 @@ export default function Dashboard({ initialEmployees, initialSelectedId }: Dashb
       if (res.ok) {
         const data = await res.json();
         setEmployees(data);
-        if (data.length > 0 && !selectedId) {
-          // Select first one if none selected
+        if (data.length > 0 && !selectedId && !isNew) {
+          // Select first one if none selected AND not in manual new mode
           handleSelect(data[0]);
         } else if (data.length === 0) {
           setLoading(false);
@@ -89,7 +97,7 @@ export default function Dashboard({ initialEmployees, initialSelectedId }: Dashb
   const handleCreate = () => {
     setSelectedId(undefined); // New mode
     setCurrentEmployee({ ...DEFAULT_EMPLOYEE, name: 'New Employee' });
-    router.push('/');
+    router.push('/new');
   };
 
   const handleSave = async (data: Employee) => {
